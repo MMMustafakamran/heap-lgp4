@@ -212,11 +212,13 @@ def resolve(marks, key):
 
 def find_clip(clip_name, timeline_p):
     d = os.path.dirname(os.path.abspath(timeline_p))
-    cands = [os.path.join(d, clip_name + ".webm")]
+    # The recording is <clip>.webm, or <clip>.mp4 when the recorder encodes H.264 (AUTORECORD_CODEC).
+    cands = [os.path.join(d, clip_name + ext) for ext in (".webm", ".mp4")]
     roots = [os.environ["NARRATE_ROOT"]] if os.environ.get("NARRATE_ROOT") else _workspace_candidates()[:4]
     for r in roots:
-        cands += glob.glob(os.path.join(r, "*", "autorecorder", "videos", clip_name + ".webm"))
-        cands += glob.glob(os.path.join(r, "autorecorder", "videos", clip_name + ".webm"))
+        for ext in (".webm", ".mp4"):
+            cands += glob.glob(os.path.join(r, "*", "autorecorder", "videos", clip_name + ext))
+            cands += glob.glob(os.path.join(r, "autorecorder", "videos", clip_name + ext))
     return next((c for c in cands if os.path.exists(c)), None)
 
 
@@ -538,8 +540,8 @@ def cmd_mix(a):
         filters.append("[vn][fan][hum][hiss]amix=inputs=4:normalize=0,aresample=48000,"
                        "aformat=sample_rates=48000:channel_layouts=stereo[aout]")
     cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-i", a.clip, *extra, "-filter_complex", ";".join(filters),
-           "-map", f"{n}:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", a.out]
+           "-map", f"{n}:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "faster", "-tune", "stillimage", "-crf", "28",
+           "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", a.out]
     try:
         subprocess.run(cmd, check=True)
     finally:
@@ -778,7 +780,7 @@ def main(argv=None):
         p.add_argument("--audio-dir", default=default_audio_dir())
         if fitopts:
             if clipopt:
-                p.add_argument("--clip", help="clip .webm (for the last slot's end; auto-found if omitted)")
+                p.add_argument("--clip", help="clip .webm/.mp4 (for the last slot's end; auto-found if omitted)")
             p.add_argument("--max-overlap", type=float, default=MAX_OVERLAP)
             p.add_argument("--max-gap", type=float, default=MAX_GAP)
         return p

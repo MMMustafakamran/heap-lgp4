@@ -506,14 +506,14 @@ jobs:
         if: always()
         with:
           python-version: '3.12'
-      - name: Clip checks for this shard (the report job reuses them)
+      - name: Clip checks for this shard (the report job reuses them), then H.264 for non-narrated clips
         if: always()
         run: |
           set +e
           bash .qa/tools/get-ffmpeg.sh
           export PATH="$HOME/ffmpeg-static:$PATH"
           python -m pip install -q numpy
-          python .qa/tools/ci_post.py --checks-only --videos autorecorder/videos --out out/run || echo "::warning::shard checks failed; the report job checks these clips itself"
+          python .qa/tools/ci_post.py --checks-only --shrink --videos autorecorder/videos --out out/run || echo "::warning::shard checks failed; the report job checks these clips itself"
           exit 0
 
       - name: Upload shard (temporary)
