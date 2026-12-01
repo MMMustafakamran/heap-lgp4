@@ -1,0 +1,15 @@
+[project]
+name = "agent"
+version = "0.1.0"
+requires-python = ">=3.10"
+# Doc (every guide page): uv add copilotkit
+# Doc (Readables, "Serve the agent with FastAPI"): uv add "langchain>=1" langchain-openai ag-ui-langgraph fastapi uvicorn copilotkit python-dotenv
+dependencies = [
+    "copilotkit",
+    "langchain>=1",
+    "langchain-openai",
+    "ag-ui-langgraph",
+    "fastapi",
+    "uvicorn",
+    "python-dotenv",
+]

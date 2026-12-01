@@ -1,0 +1,25 @@
+{
+ "clip": "LGP-rn-20-ReadablesPrebuiltAgent",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the readables, prebuilt agent page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "added",
+   "text": "This part wasn't on the page, I had to write the React Native side myself."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. Same thing here, uh, the frontend is Next.js code, it doesn't run in React Native as given."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, please take a look and fix this."
+  }
+ ]
+}

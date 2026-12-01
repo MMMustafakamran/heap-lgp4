@@ -1,0 +1,17 @@
+{
+ "clip": "LGP-rn-22-Subgraphs",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the subgraphs page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "+",
+   "text": "It says to subscribe to the agent state in your frontend, but uh, no React Native code follows, the code tab is only Next.js."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, kindly check this and fix it."
+  }
+ ]
+}

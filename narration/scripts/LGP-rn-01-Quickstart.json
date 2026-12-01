@@ -1,0 +1,21 @@
+{
+ "clip": "LGP-rn-01-Quickstart",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the quickstart page for LangGraph Python on React Native, and I'm reporting a small issue on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The chat does reply, but umm, the runtime file runs a built-in agent, not a LangGraph agent."
+  },
+  {
+   "at": "+",
+   "text": "So kindly look into it."
+  }
+ ]
+}

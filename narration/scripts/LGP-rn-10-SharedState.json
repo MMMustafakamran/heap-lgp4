@@ -1,0 +1,25 @@
+{
+ "clip": "LGP-rn-10-SharedState",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the shared state page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "added",
+   "text": "This part wasn't on the page, I had to add it myself."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The agent code uses set notes and a preferences middleware, but umm, neither of them is on the page, so it doesn't run as written."
+  },
+  {
+   "at": "+",
+   "text": "That's the problem here, please have a look."
+  }
+ ]
+}

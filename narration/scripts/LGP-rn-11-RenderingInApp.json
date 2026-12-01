@@ -1,0 +1,21 @@
+{
+ "clip": "LGP-rn-11-RenderingInApp",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the render agent state in your app page for LangGraph Python on React Native, and I'm reporting a small issue on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The board shows the agent state fine, but the agent doesn't really act on the state I set from the screen."
+  },
+  {
+   "at": "+",
+   "text": "So this needs a fix, kindly check it."
+  }
+ ]
+}

@@ -1,0 +1,1110 @@
+{
+ "framework": "LangGraph (Python)",
+ "ui": "react-native",
+ "repo": "heap-lgp4",
+ "docBase": "https://docs.copilotkit.ai/react-native/langgraph-python/",
+ "versions": {
+  "@copilotkit/react-native": "1.90.2",
+  "@copilotkit/runtime": "1.90.2",
+  "@ag-ui/client": "1.0.5",
+  "react-native": "0.88.1",
+  "react": "19.3.0",
+  "expo": "58.0.26",
+  "copilotkit": "0.1.97",
+  "ag-ui-langgraph": "0.1.0",
+  "langgraph": "1.2.24",
+  "langchain": "1.5.2",
+  "langchain-openai": "1.8.5",
+  "@babel/core": "7.29.13",
+  "react-native-worklets": "0.14.0"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Pro",
+  "packageManager": "npm 12 (Node 26.7.0)"
+ },
+ "report": {
+  "style": "team",
+  "h1": "LangGraph",
+  "title": "LangGraph (Python) React Native testing",
+  "quickstartHeading": "Quickstarts",
+  "quickstartHeader": null,
+  "guidesHeading": "React Native (Guide – LangGraph)",
+  "columns": [
+   "Page/Section",
+   "LangGraph.python"
+  ],
+  "resultColumn": 1,
+  "clipsToUpload": true
+ },
+ "sections": [
+  {
+   "label": "Basics",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Chat",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Custom Look and Feel",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Generative UI",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Controlled",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Interactivity",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Shared state",
+   "cells": [
+    "sub-Section"
+   ]
+  },
+  {
+   "label": "Human-in-the-loop",
+   "cells": [
+    "sub-Section"
+   ]
+  },
+  {
+   "label": "Agent capabilities",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "LangGraph (Python)",
+   "cells": [
+    "Sub-Section"
+   ]
+  },
+  {
+   "label": "Readables",
+   "cells": [
+    "Section"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "Quickstart",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
+   "docPath": "",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    13
+   ],
+   "notes": [
+    "Issue: runtime file hosts a BuiltInAgent, not a LangGraph agent."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-01-Quickstart",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-01-Quickstart.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "The runtime from the quickstart hosts a",
+      "caption": "Runtime hosts a BuiltInAgent, no LangGraph agent (FINDINGS.md #13)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prebuilt-components",
+   "label": "Prebuilt Components",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "prebuilt-components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-02-PrebuiltComponents",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "markdown",
+   "label": "Markdown Rendering",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/markdown",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-03-Markdown",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "headless-ui",
+   "label": "Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-04-HeadlessUI",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "multimodal",
+   "label": "Multimodal Attachments",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "multimodal-attachments",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-05-MultimodalAttachments",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "frontend-tools",
+   "label": "Frontend Tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": false,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-06-FrontendTools",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "generative-ui",
+   "label": "Overview",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": false,
+   "docPath": "generative-ui",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Note: overview page, no code to run."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-07-ComponentsAsTools",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-08-ToolCallRendering",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "state-rendering",
+   "label": "State Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    1,
+    7
+   ],
+   "notes": [
+    "Issue: set_notes, PreferencesInjectorMiddleware missing; ResearchState not in the backend."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-09-StateRendering",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-09-StateRendering.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "To check it, ask the researcher agent to write a report.",
+      "caption": "No researcher agent on the page (FINDINGS.md #1)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    7
+   ],
+   "notes": [
+    "Issue: set_notes and PreferencesInjectorMiddleware are never shown."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-10-SharedState",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-10-SharedState.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],",
+      "caption": "PreferencesInjectorMiddleware never defined (FINDINGS.md #7)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rendering-in-app",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    21
+   ],
+   "notes": [
+    "Issue: state renders, but the agent does not act on the state set in the app."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-11-RenderingInApp",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-11-RenderingInApp.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "and the agent reads it on its next turn",
+      "caption": "Agent should act on the state the screen writes (FINDINGS.md #21)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-12-StateStreaming",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "agent-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-13-AgentReadonly",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "human-in-the-loop",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-14-HumanInTheLoop",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-15-UseInterrupt",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "headless-interrupts",
+   "label": "Headless Interrupts",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-16-HeadlessInterrupts",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "governed-actions",
+   "label": "Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-17-GovernedActions",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "governed-actions-interrupt",
+   "label": "Governed Action Approval UI (useInterrupt)",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-18-GovernedActionsInterrupt",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity",
+   "child": false,
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Note: the page says WebMCP registration is a no-op on React Native."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "threads-import",
+   "label": "Add to Existing Threads",
+   "kind": "guide",
+   "group": "LangGraph (Python)",
+   "child": true,
+   "docPath": "threads-import",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "excluded": "Intelligence: the page imports LangGraph history into CopilotKit Intelligence (AG-UI Streams); out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "readables-graph",
+   "label": "Custom Graph",
+   "kind": "guide",
+   "group": "Readables",
+   "child": true,
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Issue: frontend code is web React (Next.js), not React Native."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-19-ReadablesCustomGraph",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-19-ReadablesCustomGraph.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "only necessary if you are using Next.js with the App Router",
+      "caption": "Next.js frontend code (FINDINGS.md #10)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "readables-prebuilt",
+   "label": "Prebuilt agent",
+   "kind": "guide",
+   "group": "Readables",
+   "child": true,
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Issue: frontend code is web React (Next.js), not React Native."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-20-ReadablesPrebuiltAgent",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-20-ReadablesPrebuiltAgent.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "only necessary if you are using Next.js with the App Router",
+      "caption": "Next.js frontend code (FINDINGS.md #10)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "configurable",
+   "label": "Configurable",
+   "kind": "guide",
+   "group": "LangGraph (Python)",
+   "child": true,
+   "docPath": "configurable",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Issue: no frontend code on the page."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-21-Configurable",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-21-Configurable.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "Publish them with your frontend's agent-context API",
+      "caption": "No frontend code shown (FINDINGS.md #15)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "subgraphs",
+   "label": "Subgraphs",
+   "kind": "guide",
+   "group": "LangGraph (Python)",
+   "child": true,
+   "docPath": "subgraphs",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Issue: no React Native frontend code; Code tab is web React (Next.js)."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-22-Subgraphs",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-22-Subgraphs.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "All you need to do is subscribe to the agent state in your frontend:",
+      "caption": "Nothing follows the colon (FINDINGS.md #16)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "guardrails",
+   "label": "Guardrails & DLP",
+   "kind": "guide",
+   "group": "LangGraph (Python)",
+   "child": true,
+   "docPath": "guardrails",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Issue: no frontend code on the page."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-23-Guardrails",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-23-Guardrails.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "merges frontend tools into the request and intercepts frontend tool calls on the way back",
+      "caption": "No frontend code shown (FINDINGS.md #11)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": false,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    2
+   ],
+   "notes": [
+    "Issue: frontend code is web React (Next.js) only, none for React Native."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-24-Subagents",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-24-Subagents.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "On the frontend, the delegation log is a reactive render of the",
+      "caption": "No React Native frontend for the log (FINDINGS.md #2)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "runtime-server-adapter",
+   "label": "Deploy to any runtime",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "runtime-server-adapter",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "inspector",
+   "label": "Inspector",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "vs-code-extension",
+   "label": "VS Code Extension",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "vs-code-extension",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "programmatic-control",
+   "label": "Programmatic Control",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "programmatic-control",
+   "reachable": "in-content",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Linked from Headless UI, Shared State and Headless Interrupts."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-25-ProgrammaticControl",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false
+  },
+  {
+   "id": "agent-config",
+   "label": "Agent Config",
+   "kind": "guide",
+   "group": "LangGraph (Python)",
+   "child": true,
+   "docPath": "agent-config",
+   "reachable": "in-content",
+   "status": "❌",
+   "findings": [
+    3
+   ],
+   "notes": [
+    "Issue: no React Native frontend (web demo code only); linked from Configurable."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "LGP-rn-26-AgentConfig",
+     "loom": null,
+     "narration": "narration/scripts/LGP-rn-26-AgentConfig.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-01",
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Change the tone in your UI and send a message. The next reply uses the new tone.",
+      "caption": "No UI code to change the tone (FINDINGS.md #3)"
+     }
+    ],
+    "note": [
+     "page says change the tone in your ui and send a message, next reply uses the new tone",
+     "but theres no react native ui code on the page at all",
+     "the code tab only has the web nextjs app, page.tsx with select elements and config-card.tsx",
+     "none of that runs in react native",
+     "had to write the config card myself with useagentcontext to publish tone expertise and length",
+     "agent side is the code tab agent_config_agent.py"
+    ]
+   }
+  }
+ ]
+}

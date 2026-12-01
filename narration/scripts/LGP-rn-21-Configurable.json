@@ -1,0 +1,21 @@
+{
+ "clip": "LGP-rn-21-Configurable",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the configurable page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. There's no frontend code on the page at all, umm, so I had to build the app side myself to try it."
+  },
+  {
+   "at": "+",
+   "text": "That's what's breaking here, kindly have it fixed."
+  }
+ ]
+}

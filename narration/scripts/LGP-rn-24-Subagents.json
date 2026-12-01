@@ -1,0 +1,25 @@
+{
+ "clip": "LGP-rn-24-Subagents",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the sub-agents page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "added",
+   "text": "This part wasn't on the page, I had to add the delegation log myself."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The delegation log needs a frontend, but umm, the page only gives Next.js web code, nothing for React Native."
+  },
+  {
+   "at": "+",
+   "text": "So umm, this one needs fixing, please look into it."
+  }
+ ]
+}

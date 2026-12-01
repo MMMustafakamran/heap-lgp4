@@ -1,0 +1,133 @@
+# FINDINGS: LangGraph (Python), React Native
+
+Open doc defects on the React Native section of the LangGraph (Python) docs (Android emulator; iOS not testable on Windows).
+
+Stack: @copilotkit/react-native 1.90.2, @copilotkit/runtime 1.90.2, @ag-ui/client 1.0.5, react-native 0.88.1, react 19.3.0, expo 58.0.26, react-native-streamdown 0.3.0, react-native-worklets 0.14.0, @babel/core 7.29.13 (pinned, see #14) · copilotkit 0.1.97, ag-ui-langgraph 0.1.0, langgraph 1.2.24, langchain 1.4.10, langchain-openai 1.7.4 (backend/uv.lock) · Node 26.7.0, npm 12, Python 3.13 · Windows 11 Pro, Android emulator API 36 x86_64 · docs https://docs.copilotkit.ai/react-native/langgraph-python, snapshot 2026-11-30
+
+Pages marked "not probed here yet" carry the status already reported for them; the first CI run confirms or clears each one.
+
+### [Quickstart](https://docs.copilotkit.ai/react-native/langgraph-python)
+
+**Dev blockers**
+
+**#13 The quickstart's runtime hosts a BuiltInAgent, not a LangGraph agent.** Already reported (⚠️).
+- **Doc:** `default: new BuiltInAgent({ ... })` in `server.ts`; "The runtime from the quickstart hosts a `BuiltInAgent`".
+- **Result:** the chat works on CopilotKit's built-in agent. Serving a LangGraph graph is shown only on Readables ("Serve the agent with FastAPI"); the harness serves every guide page's graph that way (`backend/agent_server.py`, `ADDED:`).
+
+**Minor notes**
+- #4 Guide pages set `runtimeUrl = "http://localhost:8200/api/copilotkit"`; on the Android emulator `localhost` is the device (the comment points to the quickstart's `10.0.2.2`).
+
+### [Prebuilt Components](https://docs.copilotkit.ai/react-native/langgraph-python/prebuilt-components)
+
+**Minor notes**
+- #14 A fresh install today resolves `@babel/core` / `@babel/traverse` 7.29.16, which makes every reply rendered with `@copilotkit/react-native/components` crash (`[Worklets] Tried to synchronously call a Remote Function`, from `remend`). Pinned in the harness to 7.29.13 / 7.29.14. Same on every page using the prebuilt chat.
+- #18 `react-native-streamdown` needs `react-native-worklets` Bundle Mode (Babel plugin, Metro config, a Metro patch), only described in that library's own guide. Same on Markdown Rendering.
+
+### [Markdown Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/custom-look-and-feel/markdown)
+
+**Minor notes**
+- #17 The message list the snippets plug into is left to the reader (harness list added). Same on Multimodal Attachments.
+
+### [Components as Tools](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-based)
+
+**Minor notes**
+- #20 The agent shown (`frontend_tools.py`, "You are a helpful, concise assistant.") is never told to supply data, so "a bar chart of quarterly sales" can draw the chart with no values (2 of 2 earlier probe runs).
+
+### [Tool Call Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-rendering)
+
+**Minor notes**
+- #5 `tool_rendering_agent.py` stops after `get_weather` and never builds the agent (`create_agent`, `before_model`, `choice`, `randint` imported, unused).
+
+### [State Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/state-rendering)
+
+**Dev blockers**
+
+**#1 No researcher agent: the progress view never moves.** Already reported (❌).
+- **Doc:** "To check it, ask the researcher agent to write a report. The status line and the counter change while the agent runs, and the draft grows as the agent updates `draft` in its state." The frontend reads `ResearchState` (`status`, `draft`, `completed`, `total`); the agent shown is the Shared State notes agent (`tools=[set_notes]`, `PreferencesInjectorMiddleware()`), neither defined on the page (#7).
+- **Result:** the agent writes the report in the chat, but `ResearchProgress` stays at "Idle" / "0 of ? complete" (earlier CI probe); nothing on the page writes those keys.
+
+### [Shared State](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state)
+
+**Dev blockers**
+
+**#7 `set_notes` and `PreferencesInjectorMiddleware` are never shown.** Already reported (❌); not probed here yet.
+- **Doc:** `shared_state_read_write.py` shows only `create_agent(..., tools=[set_notes], middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()])`; its imports, `AgentState`, `set_notes` and `PreferencesInjectorMiddleware` are left to the reader.
+- **Harness:** the missing pieces are added in `backend/shared_state_read_write.py` (`ADDED:`).
+
+### [Render agent state in your app](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/rendering-in-app)
+
+**Dev blockers**
+
+**#21 The agent does not act on the state the screen writes.** Already reported (⚠️); not probed here yet.
+- **Doc:** "`toggleItem` above shows the write path: the screen pushes a new value with `setState`, and the agent reads it on its next turn."
+- **Reported result:** the board renders the agent state, but the agent's replies don't follow the state set from the screen.
+
+### [Pausing the Agent for Input](https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/useInterrupt)
+
+**Minor notes**
+- #6 `interrupt_agent.py` stops after `schedule_meeting` and never builds the agent.
+- #19 `interrupt_agent.py` uses `ZoneInfo("America/Los_Angeles")`, which needs the `tzdata` package on Windows; the page doesn't say so.
+
+### [Headless Interrupts](https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/headless)
+
+**Minor notes**
+- #9 The agent shown is `frontend_tools.py`, which never pauses; the interrupt agent is on Pausing the Agent for Input (linked), used here.
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/governed-actions)
+
+**Minor notes**
+- #12 useInterrupt path: `agent.py` shows only the `send_email` tool; the agent around it and `deliver_email` are left to the reader.
+
+### [Agent Read-Only Context](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/agent-readonly)
+
+**Minor notes**
+- #8 `readonly_state_agent_context.py` shows the `create_agent(...)` call without its imports.
+
+### [Readables](https://docs.copilotkit.ai/react-native/langgraph-python/agent-app-context)
+
+**Dev blockers**
+
+**#10 The frontend code is web React (Next.js), not React Native.** Already reported (❌, both Custom Graph and Prebuilt agent); not probed here yet.
+- **Doc:** `YourComponent.tsx` starts with `"use client" // only necessary if you are using Next.js with the App Router.`, imports `useAgentContext` from the web package `@copilotkit/react-core/v2` and returns `<>...</>` (bare text, which throws on React Native).
+- Also: the custom-graph `AgentState` body is only a comment (SyntaxError) and no graph is built from `chat_node`.
+- **Harness:** React Native screens in `MyCopilotApp/pages/readables-*/`, graph completed in `backend/readables_graph.py` (`ADDED:`).
+
+### [Configurable](https://docs.copilotkit.ai/react-native/langgraph-python/configurable)
+
+**Dev blockers**
+
+**#15 No frontend code on the page.** Already reported (❌); not probed here yet.
+- **Doc:** "UI preferences the model should see: Publish them with your frontend's agent-context API"; the page gives Python fragments only (`graph` and `AgentState` are never defined).
+- **Harness:** `build_agent` around the Frontend Tools graph (`backend/configurable_main.py`, `ADDED:`), app screen `MyCopilotApp/pages/configurable/`.
+
+### [Subgraphs](https://docs.copilotkit.ai/react-native/langgraph-python/subgraphs)
+
+**Dev blockers**
+
+**#16 No frontend code: the sentence ends at a colon.** Already reported (❌).
+- **Doc:** "All you need to do is subscribe to the agent state in your frontend:" is followed by nothing; the Code tab beside the demo shows the Sub-agents web demo (`subagents.py`, Next.js `page.tsx`), no subgraph and nothing for React Native.
+- Doc-only clip (nothing to run).
+
+### [Guardrails & DLP](https://docs.copilotkit.ai/react-native/langgraph-python/guardrails)
+
+**Dev blockers**
+
+**#11 No frontend code on the page.** Already reported (❌); not probed here yet.
+- **Doc:** Python middleware only; no app code to try the guardrails from React Native.
+- Also: `tools=[...]` makes `create_agent` raise `ValueError: The first argument must be a string or a callable with a __name__`; `screen_input`, `redact_sensitive` and `tool_call_allowed` are left to the reader.
+
+### [Sub-agents](https://docs.copilotkit.ai/react-native/langgraph-python/multi-agent/subagents)
+
+**Dev blockers**
+
+**#2 No React Native frontend for the delegation log.** Already reported (❌).
+- **Doc:** "On the frontend, the delegation log is a reactive render of the `delegations` slot", no code; the Code tab has only the web (Next.js) app (`page.tsx` with `"use client"` and `@copilotkit/react-core/v2`, `delegation-log.tsx`, `route.ts`).
+- **Harness:** `MyCopilotApp/pages/subagents/src/DelegationLog.tsx` (`ADDED:`) renders `delegations` with the Shared State page's `useAgent` pattern; the agent is the Code tab's `subagents.py`.
+
+### [Agent Config](https://docs.copilotkit.ai/react-native/langgraph-python/agent-config) (linked from Configurable)
+
+**Dev blockers**
+
+**#3 No React Native frontend.**
+- **Doc:** "your UI will own a typed config object that the agent reads on every run" and "Change the tone in your UI and send a message. The next reply uses the new tone.", but no UI code; the Code tab has only the web (Next.js) app (`page.tsx` with `<CopilotKit>` from `@copilotkit/react-core/v2`, `config-card.tsx` built from `<select>` elements, plus `demo-layout` / `config-context-relay` modules it imports and never shows).
+- **Confirmed by harness:** `MyCopilotApp/pages/agent-config/src/ConfigCard.tsx` (`ADDED:`) publishes `{ tone, expertise, responseLength }` with `useAgentContext`; the agent is the Code tab's `agent_config_agent.py`.

@@ -1,0 +1,33 @@
+{
+ "clip": "LGP-rn-26-AgentConfig",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the agent config page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "evidence",
+   "text": "So this is the problem, umm, it says change the tone in your UI, but there's no React Native UI code anywhere on the page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "added",
+   "text": "This part, the config card, wasn't on the page, so I added it myself."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. With my own config card the tone does change, but uh, none of that card came from the doc."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the page says change the tone in your UI, but it only gives web Next.js code, so a React Native reader has to write the whole config UI themselves."
+  },
+  {
+   "at": "+",
+   "text": "That's the issue, kindly add the React Native code here."
+  }
+ ]
+}

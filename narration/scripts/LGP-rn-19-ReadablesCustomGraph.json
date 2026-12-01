@@ -1,0 +1,25 @@
+{
+ "clip": "LGP-rn-19-ReadablesCustomGraph",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the readables, custom graph page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "added",
+   "text": "This part wasn't on the page, I had to write the React Native side myself."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The frontend code on the page is for Next.js, umm, not React Native, so it can't run in the app as written."
+  },
+  {
+   "at": "+",
+   "text": "That's it for this one, kindly look into this issue."
+  }
+ ]
+}
