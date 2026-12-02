@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the guardrails and DLP page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "So here's the guardrails and DLP page, LangGraph Python on React Native, with a problem I want to show."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "My project, the middleware code is from the page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The page has no frontend code, uh, so there's nothing to run in the app without writing it myself."
+   "text": "Ok, let's try it on the emulator."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm giving it an email address and asking it to repeat it back."
+  },
+  {
+   "at": "sent",
+   "text": "Hmm, ok, it's thinking."
+  },
+  {
+   "at": "result",
+   "text": "The redaction works, but the chat screen around it is something I built, the page has no app code at all."
   },
   {
    "at": "+",
-   "text": "Alright, that's the issue, kindly sort it out."
+   "text": "So yeah, worth a look."
   }
- ]
+ ],
+ "page": "guardrails"
 }

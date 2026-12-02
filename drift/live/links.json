@@ -33,6 +33,7 @@
    "/react-native/langgraph-python/multimodal-attachments",
    "/react-native/langgraph-python/quickstart"
   ],
+  "/react-native/langgraph-python/multimodal-attachments": [],
   "/react-native/langgraph-python/custom-look-and-feel/markdown": [
    "/react-native/langgraph-python/generative-ui/tool-rendering",
    "/react-native/langgraph-python/quickstart"
@@ -45,7 +46,6 @@
    "/react-native/langgraph-python/programmatic-control",
    "/react-native/langgraph-python/quickstart"
   ],
-  "/react-native/langgraph-python/multimodal-attachments": [],
   "/react-native/langgraph-python/generative-ui/tool-based": [
    "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
    "/react-native/langgraph-python/generative-ui/tool-rendering",
@@ -134,8 +134,8 @@
   "/react-native/langgraph-python/vs-code-extension": [
    "/react-native/langgraph-python/troubleshooting/event-inspector"
   ],
-  "/react-native/langgraph-python/telemetry": [],
   "/react-native/langgraph-python/community-frameworks": [],
+  "/react-native/langgraph-python/telemetry": [],
   "/react-native/langgraph-python/build-with-agents": []
  }
 }

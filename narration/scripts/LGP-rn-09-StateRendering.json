@@ -3,23 +3,36 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the state rendering page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't behave like the page says."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's the project, the doc's code pasted in."
   },
   {
    "at": "added",
-   "text": "This part wasn't on the page, so I had to add it myself."
+   "text": "This block, the imports and the set notes tool with its middleware, isn't on the page, I wrote it myself."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. It should show the research progress, but uh, the status just stays idle, since the backend never sets that state."
+   "text": "Ok, let's open the app."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm asking for a short report on electric cars."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's going, let's watch the progress."
+  },
+  {
+   "at": "result",
+   "text": "The report comes through in the chat, but the progress status never moves off idle."
   },
   {
    "at": "+",
-   "text": "So yeah, this is the issue, kindly fix it."
+   "text": "So that's the problem here, please check it."
   }
- ]
+ ],
+ "page": "state-rendering"
 }

@@ -15,6 +15,7 @@ import { type Page } from 'playwright';
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { humanClick, humanGlide, sleep } from '../core/overlays/cursor';
 import { checkpoint, mark } from '../core/timeline';
+import { voiceGate, voiceHoldMs } from '../core/voice';
 import { registerDocEvidence } from '../core/doc-evidence';
 import { loadFindings } from '../core/findings';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
@@ -178,6 +179,32 @@ async function reopen(page: Page | null, id: string, cfg: PromptCfg, ctx: Action
   for (const step of cfg.before ?? []) await runStep(page, step, ctx);
 }
 
+let prepared: string | null = null;
+const LOADING = /^(Downloading|Loading from|Bundling)/i;
+
+/**
+ * Called by the recorder when a take starts, while the doc and IDE are on screen: cold-starts the app on
+ * this page and waits until the debug build has loaded its JS bundle, so the demo opens on the loaded page
+ * instead of the "Downloading x%" banner. The take's own action skips the deep link when this ran.
+ */
+export async function prepareDemo(config: Pick<PageRecordConfig, 'id'>, root: string): Promise<void> {
+  prepared = null;
+  await withDeviceLock(root, async () => {
+    sh('input keyevent 3'); await sleep(1000);
+    openDeepLink(config.id);
+    log('deeplink (before the demo)', `copilotqa://page/${config.id}`);
+    const until = Date.now() + 150_000;
+    let seen = 0;
+    while (Date.now() < until) {
+      await sleep(2000);
+      const t = texts(dump().nodes);
+      if (t.some((x) => LOADING.test(x) || METRO_DOWN.test(x))) { seen = 0; continue; }
+      if (t.length >= 2 && ++seen >= 2) break; // two quiet dumps in a row with the page on screen
+    }
+    prepared = config.id;
+  });
+}
+
 /**
  * The Android take: deep link, prompt, send, settle, optional follow-up steps. `page` is the recorder's
  * browser page (cursor on the mirror) or null (probe). The device lock is held for the whole demo.
@@ -189,10 +216,15 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     const settleMs = (cfg.settle ?? 12) * 1000;
 
     // Home screen first, so the previous page's screen isn't on camera while the deep link loads.
-    sh('input keyevent 3'); await sleep(1500);
-    openDeepLink(config.id);
-    log('deeplink', `copilotqa://page/${config.id}`);
-    await sleep(6000);
+    if (page && prepared === config.id) {
+      log('page already open', config.id); // loaded off camera by prepareDemo
+    } else {
+      sh('input keyevent 3'); await sleep(1500);
+      openDeepLink(config.id);
+      log('deeplink', `copilotqa://page/${config.id}`);
+      await sleep(6000);
+    }
+    prepared = null;
     for (const step of cfg.before ?? []) await runStep(page, step, ctx);
 
     let screen = dump();
@@ -228,6 +260,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     const { w, h } = deviceSize(screen.nodes);
     let sent = false;
     let baseline: string[] = [];
+    let sentMarkAt = 0; // takes only: when the `sent` mark fired (VOICE §4)
 
     if (cfg.prompt && !cfg.noInput) {
       const inputs = screen.nodes.filter((n) => n.cls.endsWith('EditText'));
@@ -237,7 +270,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       } else {
         await tapNode(page, input, 'composer', w, h);
         await sleep(600);
-        if (page) mark('action', `type: ${cfg.prompt}`);
+        if (page) { await voiceGate('action'); mark('action', `type: ${cfg.prompt}`); }
         await pastePrompt(cfg.prompt);
         await sleep(700);
         if (cfg.hideKeyboardBeforeSend && /mInputShown=true/.test(sh('dumpsys input_method'))) {
@@ -252,6 +285,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         if (btn) await tapNode(page, btn, `send (${label})`, w, h);
         else { sh('input keyevent 66'); log('key', 'enter (no send button)'); }
         sent = true;
+        if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
         await sleep(2000);
         shot('post-send', dump().nodes);
         // The prompt still in the composer: the tap missed (a composer at the bottom edge): tap its upper part.
@@ -267,18 +301,29 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     } else if (cfg.tap && cfg.noInput) {
       baseline = texts(screen.nodes);
       const btn = byLabel(screen.nodes, cfg.tap) ?? (await waitForText(cfg.tap, 90));
-      if (btn) { await tapNode(page, btn, cfg.tap, w, h); sent = true; }
+      if (btn) {
+        await tapNode(page, btn, cfg.tap, w, h); sent = true;
+        if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
+      }
       else ctx.fail(`No "${cfg.tap}" button on screen`);
     }
 
     // Settle: visible text stops changing for settleMs, or the timeout.
     let last = JSON.stringify(texts(dump().nodes)), stableSince = Date.now();
+    let changed = false, waitingMarked = false;
     while (Date.now() - t0 < timeoutMs) {
       await sleep(3000);
       const now = JSON.stringify(texts(dump().nodes));
-      if (now !== last) { last = now; stableSince = Date.now(); }
+      if (now !== last) { last = now; stableSince = Date.now(); changed = true; }
       else if (Date.now() - stableSince >= settleMs) break;
+      // VOICE §4: one `waiting` mark ~8 s after the send while the screen still looks as it did then.
+      if (page && sentMarkAt && !changed && !waitingMarked && Date.now() - sentMarkAt >= 8000) {
+        waitingMarked = true;
+        await voiceGate('waiting'); mark('waiting');
+      }
     }
+    // VOICE §4: the reply is judged here (the screen settled or the timeout ran out): the `result` line.
+    if (page && sentMarkAt) { await voiceGate('result'); mark('result'); }
 
     for (const step of cfg.then ?? []) await runStep(page, step, ctx);
 
@@ -288,7 +333,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     // The device's logcat for the take goes to <repo>/logs, so the failure terminal can show it.
     if (page) {
       try {
-        const logs = join(root, 'logs');
+        const logs = join(root, 'ci-logs');
         mkdirSync(logs, { recursive: true });
         appendFileSync(join(logs, 'android-logcat.log'), `
 ===== ${new Date().toISOString()} ${config.id} =====
@@ -317,7 +362,8 @@ ${logcat()}`);
       void checkpoint(`ui:${config.id}`, `"${cfg.expect}" on screen`, () => hit);
       if (!hit) ctx.fail(`The page's result never showed: no "${cfg.expect}" on screen`);
     }
-    if (page) await sleep(1500);
+    // The demo stays up until the `result` line (and its `+` lines) ended, then the take goes on.
+    if (page) await sleep(Math.max(1500, voiceHoldMs('result')));
     return { texts: finalTexts, fresh, redbox: red, alive, sent };
   });
 }
@@ -327,6 +373,7 @@ const TYPING = { charDelayMs: 34, jitter: 0.65, thinkChance: 0.05 };
 /** The Notepad note, with timeline marks (the doc highlight runs in the doc step, via core/doc-evidence). */
 async function writeFindingNote(page: Page, note: string | undefined, fileName: string): Promise<void> {
   if (!note) return;
+  await voiceGate('notepad');
   mark('notepad');
   await openNotepad(page, fileName);
   await typeInNotepad(page, humanizeNote(note), TYPING);

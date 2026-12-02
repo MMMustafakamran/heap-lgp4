@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the configurable page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "Alright, configurable page, LangGraph Python on React Native, and I'm flagging an issue."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "This is my app, with the Python from the page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. There's no frontend code on the page at all, umm, so I had to build the app side myself to try it."
+   "text": "Let's see it run."
+  },
+  {
+   "at": "action#2",
+   "text": "Just asking for a short hello."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, waiting on the reply."
+  },
+  {
+   "at": "result",
+   "text": "So it replies, but the app side is all mine, the page doesn't give any frontend code for those preferences."
   },
   {
    "at": "+",
-   "text": "That's what's breaking here, kindly have it fixed."
+   "text": "That part's missing, so please take a look."
   }
- ]
+ ],
+ "page": "configurable"
 }

@@ -3,23 +3,36 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the sub-agents page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "Ok, the sub-agents page, LangGraph Python on React Native, and there's an issue here."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's the project, the agent code is the page's."
   },
   {
    "at": "added",
-   "text": "This part wasn't on the page, I had to add the delegation log myself."
+   "text": "And this delegation log, I wrote that, the page has no React Native code for it."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The delegation log needs a frontend, but umm, the page only gives Next.js web code, nothing for React Native."
+   "text": "Alright, let's run it."
+  },
+  {
+   "at": "action#2",
+   "text": "Asking for a short paragraph on solar energy."
+  },
+  {
+   "at": "sent",
+   "text": "This one takes a bit."
+  },
+  {
+   "at": "result",
+   "text": "The delegations do show up, but only in the log I wrote, the page's frontend is web Next.js code."
   },
   {
    "at": "+",
-   "text": "So umm, this one needs fixing, please look into it."
+   "text": "Please take a look when you can."
   }
- ]
+ ],
+ "page": "subagents"
 }

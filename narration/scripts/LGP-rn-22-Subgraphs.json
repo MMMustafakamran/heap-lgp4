@@ -3,15 +3,16 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the subgraphs page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "Ok, this is the subgraphs page for LangGraph Python on React Native, and uh, I can't really run this one."
   },
   {
    "at": "+",
-   "text": "It says to subscribe to the agent state in your frontend, but uh, no React Native code follows, the code tab is only Next.js."
+   "text": "It says to subscribe to the agent state in your frontend, and then there's just no React Native code, the code tab is web only."
   },
   {
    "at": "+",
-   "text": "So yeah, kindly check this and fix it."
+   "text": "So, umm, that needs sorting out."
   }
- ]
+ ],
+ "page": "subgraphs"
 }

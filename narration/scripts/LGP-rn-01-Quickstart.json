@@ -3,19 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the quickstart page for LangGraph Python on React Native, and I'm reporting a small issue on this page."
+   "text": "Ok, the quickstart for LangGraph Python on React Native, there's a small issue on it."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "This is my app, built from the quickstart code."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The chat does reply, but umm, the runtime file runs a built-in agent, not a LangGraph agent."
+   "text": "Let's boot it up."
+  },
+  {
+   "at": "action#2",
+   "text": "I'll just ask it for a quick hello."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, sent off."
+  },
+  {
+   "at": "result",
+   "text": "So the chat replies, but the runtime is running the built-in agent, there's no LangGraph agent behind it."
   },
   {
    "at": "+",
-   "text": "So kindly look into it."
+   "text": "Kindly look into it when you can."
   }
- ]
+ ],
+ "page": "quickstart"
 }

@@ -223,7 +223,10 @@ def run_files(run_dir):
 def record_sections(run_dir):
     """{page slug: text of its record.log section} over all shards."""
     out = {}
-    for f in glob.glob(os.path.join(run_dir, "logs", "*", "record.log")) + glob.glob(os.path.join(run_dir, "logs", "record.log")):
+    files = []
+    for d in ("ci-logs", "logs"):
+        files += glob.glob(os.path.join(run_dir, d, "*", "record.log")) + glob.glob(os.path.join(run_dir, d, "record.log"))
+    for f in files:
         txt = rd(f, "")
         parts = re.split(r"\n(?=🎬 RECORDING: )", txt)
         for part in parts:

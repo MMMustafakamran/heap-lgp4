@@ -3,23 +3,32 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the readables, prebuilt agent page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "This is the readables page again, prebuilt agent this time, LangGraph Python on React Native, umm, same kind of problem."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
-  },
-  {
-   "at": "added",
-   "text": "This part wasn't on the page, I had to write the React Native side myself."
+   "text": "So this is the project, the agent's from the page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. Same thing here, uh, the frontend is Next.js code, it doesn't run in React Native as given."
+   "text": "Ok, running it."
+  },
+  {
+   "at": "action#2",
+   "text": "Same question, who my colleagues are."
+  },
+  {
+   "at": "sent",
+   "text": "Alright, it's working."
+  },
+  {
+   "at": "result",
+   "text": "The answer comes back, but only because I wrote the React Native part myself, the page just gives web code for it."
   },
   {
    "at": "+",
-   "text": "So yeah, please take a look and fix this."
+   "text": "Could you have a look at this too?"
   }
- ]
+ ],
+ "page": "readables-prebuilt"
 }

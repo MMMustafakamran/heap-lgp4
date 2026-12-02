@@ -3,23 +3,36 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the shared state page for LangGraph Python on React Native, and I'm reporting a problem on this page."
+   "text": "Alright, shared state page for LangGraph Python on React Native, I'm reporting a problem on this one."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "This is my project, umm, the agent and app code from the page."
   },
   {
    "at": "added",
-   "text": "This part wasn't on the page, I had to add it myself."
+   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, I had to fill them in."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The agent code uses set notes and a preferences middleware, but umm, neither of them is on the page, so it doesn't run as written."
+   "text": "Let's try it."
+  },
+  {
+   "at": "action#2",
+   "text": "Telling it that I love hiking."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, give it a moment."
+  },
+  {
+   "at": "result",
+   "text": "So it saves the note, but only because of the code I added, the page on its own doesn't run."
   },
   {
    "at": "+",
-   "text": "That's the problem here, please have a look."
+   "text": "That's the issue, could you take a look?"
   }
- ]
+ ],
+ "page": "shared-state"
 }
