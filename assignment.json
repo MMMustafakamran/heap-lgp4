@@ -125,8 +125,9 @@
     {
      "text": null,
      "clip": "LGP-rn-01-Quickstart",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-01-Quickstart.json"
+     "loom": "https://www.loom.com/share/0c67aee8253f4c1a86d7014dacd10abe",
+     "narration": "narration/scripts/LGP-rn-01-Quickstart.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -162,7 +163,8 @@
     {
      "text": null,
      "clip": "LGP-rn-02-PrebuiltComponents",
-     "loom": null
+     "loom": "https://www.loom.com/share/c0ad3d7f744b48629a87f05564381bd7",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -189,7 +191,8 @@
     {
      "text": null,
      "clip": "LGP-rn-03-Markdown",
-     "loom": null
+     "loom": "https://www.loom.com/share/cfb2fee757ce404ab4498c802d52ba89",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -216,7 +219,8 @@
     {
      "text": null,
      "clip": "LGP-rn-04-HeadlessUI",
-     "loom": null
+     "loom": "https://www.loom.com/share/4b348adf15fa476d8f5587a140dc19b9",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -243,7 +247,8 @@
     {
      "text": null,
      "clip": "LGP-rn-05-MultimodalAttachments",
-     "loom": null
+     "loom": "https://www.loom.com/share/bc697850d6dd4ae98b590d69e1ce1e90",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -270,7 +275,8 @@
     {
      "text": null,
      "clip": "LGP-rn-06-FrontendTools",
-     "loom": null
+     "loom": "https://www.loom.com/share/74065e50cb624297b5c28232de4084aa",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -320,7 +326,8 @@
     {
      "text": null,
      "clip": "LGP-rn-07-ComponentsAsTools",
-     "loom": null
+     "loom": "https://www.loom.com/share/c6db411d7a3746898ddc6bb3d8db9cbb",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -347,7 +354,8 @@
     {
      "text": null,
      "clip": "LGP-rn-08-ToolCallRendering",
-     "loom": null
+     "loom": "https://www.loom.com/share/4bb9b8f878314612982319b124150226",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -379,8 +387,9 @@
     {
      "text": null,
      "clip": "LGP-rn-09-StateRendering",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-09-StateRendering.json"
+     "loom": "https://www.loom.com/share/04078e7b53f347249ed009242b81ae4f",
+     "narration": "narration/scripts/LGP-rn-09-StateRendering.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -420,8 +429,9 @@
     {
      "text": null,
      "clip": "LGP-rn-10-SharedState",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-10-SharedState.json"
+     "loom": "https://www.loom.com/share/8df8c4fdb8be449496e66b5a3df6b56b",
+     "narration": "narration/scripts/LGP-rn-10-SharedState.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -461,8 +471,9 @@
     {
      "text": null,
      "clip": "LGP-rn-11-RenderingInApp",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-11-RenderingInApp.json"
+     "loom": "https://www.loom.com/share/73e7d56ca14b47979557b764209661bf",
+     "narration": "narration/scripts/LGP-rn-11-RenderingInApp.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -498,7 +509,8 @@
     {
      "text": null,
      "clip": "LGP-rn-12-StateStreaming",
-     "loom": null
+     "loom": "https://www.loom.com/share/ed1546c692aa412e8adf0f1f2ee4fc03",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -525,7 +537,8 @@
     {
      "text": null,
      "clip": "LGP-rn-13-AgentReadonly",
-     "loom": null
+     "loom": "https://www.loom.com/share/e3147a35ad7c4c8497cfca0904c7b93a",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -552,7 +565,8 @@
     {
      "text": null,
      "clip": "LGP-rn-14-HumanInTheLoop",
-     "loom": null
+     "loom": "https://www.loom.com/share/68fc79e820234bd4961c851026a6d102",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -579,7 +593,8 @@
     {
      "text": null,
      "clip": "LGP-rn-15-UseInterrupt",
-     "loom": null
+     "loom": "https://www.loom.com/share/345c26b3bf0d4128a6120bd9c4a439a3",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -606,7 +621,8 @@
     {
      "text": null,
      "clip": "LGP-rn-16-HeadlessInterrupts",
-     "loom": null
+     "loom": "https://www.loom.com/share/92cf25ef9c2241d8b24ffdc7c2cb61f4",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -633,7 +649,8 @@
     {
      "text": null,
      "clip": "LGP-rn-17-GovernedActions",
-     "loom": null
+     "loom": "https://www.loom.com/share/468183a65e424a16b17bd4afb25ee2e7",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -660,7 +677,8 @@
     {
      "text": null,
      "clip": "LGP-rn-18-GovernedActionsInterrupt",
-     "loom": null
+     "loom": "https://www.loom.com/share/7bf1769e4254432cb28727f52dedd0a4",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -736,8 +754,9 @@
     {
      "text": null,
      "clip": "LGP-rn-19-ReadablesCustomGraph",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-19-ReadablesCustomGraph.json"
+     "loom": "https://www.loom.com/share/c0b3379767694aa6a872dff3639de1e3",
+     "narration": "narration/scripts/LGP-rn-19-ReadablesCustomGraph.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -777,8 +796,9 @@
     {
      "text": null,
      "clip": "LGP-rn-20-ReadablesPrebuiltAgent",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-20-ReadablesPrebuiltAgent.json"
+     "loom": "https://www.loom.com/share/75827bd83ac449268ee7e133fbc55e41",
+     "narration": "narration/scripts/LGP-rn-20-ReadablesPrebuiltAgent.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -818,8 +838,9 @@
     {
      "text": null,
      "clip": "LGP-rn-21-Configurable",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-21-Configurable.json"
+     "loom": "https://www.loom.com/share/3b50b68d4ac446ae961513232e759180",
+     "narration": "narration/scripts/LGP-rn-21-Configurable.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -859,8 +880,9 @@
     {
      "text": null,
      "clip": "LGP-rn-22-Subgraphs",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-22-Subgraphs.json"
+     "loom": "https://www.loom.com/share/bbbc855f760d44f483f709c853e6ca32",
+     "narration": "narration/scripts/LGP-rn-22-Subgraphs.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -900,8 +922,9 @@
     {
      "text": null,
      "clip": "LGP-rn-23-Guardrails",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-23-Guardrails.json"
+     "loom": "https://www.loom.com/share/7c44e97b820a4020b970ec9fca4b4e38",
+     "narration": "narration/scripts/LGP-rn-23-Guardrails.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -941,8 +964,9 @@
     {
      "text": null,
      "clip": "LGP-rn-24-Subagents",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-24-Subagents.json"
+     "loom": "https://www.loom.com/share/f772a8845ab94317810f67bb5fb1270b",
+     "narration": "narration/scripts/LGP-rn-24-Subagents.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -1046,7 +1070,8 @@
     {
      "text": null,
      "clip": "LGP-rn-25-ProgrammaticControl",
-     "loom": null
+     "loom": "https://www.loom.com/share/1c713ab071d0468b9f7c023cc54353b3",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {
@@ -1077,8 +1102,9 @@
     {
      "text": null,
      "clip": "LGP-rn-26-AgentConfig",
-     "loom": null,
-     "narration": "narration/scripts/LGP-rn-26-AgentConfig.json"
+     "loom": "https://www.loom.com/share/c4126371243c48e899d95750237324db",
+     "narration": "narration/scripts/LGP-rn-26-AgentConfig.json",
+     "filmed": "2026-12-02"
     }
    ],
    "review": {

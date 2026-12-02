@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The agent code uses set notes and a preferences middleware, but umm, neither of them is on the page, so it doesn't run as written.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.449,
+ "file": "6af16d52f4bcad89bc64ee6ca0772555.mp3",
+ "clip": "LGP-rn-10-SharedState",
+ "at": "demo"
+}
