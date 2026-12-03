@@ -1,34 +1,22 @@
 {
  "clip": "LGP-rn-23-Guardrails",
+ "page": "guardrails",
  "segments": [
   {
    "at": "doc",
-   "text": "So here's the guardrails and DLP page, LangGraph Python on React Native, with a problem I want to show."
+   "text": "Ok, guardrails page now, LangGraph Python on React Native, and there's a problem here."
   },
   {
-   "at": "ide",
-   "text": "My project, the middleware code is from the page."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's try it on the emulator."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm giving it an email address and asking it to repeat it back."
-  },
-  {
-   "at": "sent",
-   "text": "Hmm, ok, it's thinking."
-  },
-  {
-   "at": "result",
-   "text": "The redaction works, but the chat screen around it is something I built, the page has no app code at all."
+   "at": "evidence",
+   "text": "It talks about frontend tools being merged in, but, uh, there's no frontend code on the page at all."
   },
   {
    "at": "+",
-   "text": "So yeah, worth a look."
+   "text": "Just the agent side, so the page can't be followed through as written."
+  },
+  {
+   "at": "+",
+   "text": "Anyway, that's what I found, could you have a look?"
   }
- ],
- "page": "guardrails"
+ ]
 }

@@ -1,42 +1,26 @@
 {
  "clip": "LGP-rn-26-AgentConfig",
+ "page": "agent-config",
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the agent config page for LangGraph Python on React Native, and I'm reporting a problem on it."
+   "text": "Ok so this is the agent config page, LangGraph Python on React Native, and there's a problem I want to show."
   },
   {
    "at": "evidence",
-   "text": "Right here, it says change the tone in your UI, but umm, there's no React Native UI code anywhere on the page."
-  },
-  {
-   "at": "ide",
-   "text": "Here's my app, the agent is the one from the code tab."
-  },
-  {
-   "at": "added",
-   "text": "This config card is mine, the page doesn't give one, so I wrote it."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's run it."
-  },
-  {
-   "at": "action#2",
-   "text": "The tone's on casual, and I'm asking what an API is."
-  },
-  {
-   "at": "result",
-   "text": "The reply does follow the tone, but that's only with my card, nothing from the page gets you here."
-  },
-  {
-   "at": "notepad",
-   "text": "So basically, the page says change the tone in your UI, but it only has web Next.js code, so on React Native you write the whole config card yourself."
+   "text": "It says change the tone in your UI and send a message, but umm, there's no React Native UI code anywhere."
   },
   {
    "at": "+",
-   "text": "That's it for this page, it needs a React Native example."
+   "text": "The code tab only has the web Next.js files, and none of that runs on React Native."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the page says you can change the tone from the app and the next reply follows it. But the only UI it gives is web code, so a reader has to write the whole config screen themselves."
+  },
+  {
+   "at": "+",
+   "text": "So, umm, that's the one, please take a look."
   }
- ],
- "page": "agent-config"
+ ]
 }

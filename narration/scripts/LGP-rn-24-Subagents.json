@@ -1,38 +1,22 @@
 {
  "clip": "LGP-rn-24-Subagents",
+ "page": "subagents",
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, the sub-agents page, LangGraph Python on React Native, and there's an issue here."
+   "text": "Alright, this is the sub-agents page for LangGraph Python on React Native, and it's got an issue."
   },
   {
-   "at": "ide",
-   "text": "Here's the project, the agent code is the page's."
-  },
-  {
-   "at": "added",
-   "text": "And this delegation log, I wrote that, the page has no React Native code for it."
-  },
-  {
-   "at": "demo",
-   "text": "Alright, let's run it."
-  },
-  {
-   "at": "action#2",
-   "text": "Asking for a short paragraph on solar energy."
-  },
-  {
-   "at": "sent",
-   "text": "This one takes a bit."
-  },
-  {
-   "at": "result",
-   "text": "The delegations do show up, but only in the log I wrote, the page's frontend is web Next.js code."
+   "at": "evidence",
+   "text": "So the delegation log on the frontend, umm, the only code given for it is web React for Next.js."
   },
   {
    "at": "+",
-   "text": "Please take a look when you can."
+   "text": "There's no React Native frontend for it, so a reader is stuck building that bit alone."
+  },
+  {
+   "at": "+",
+   "text": "That one needs a fix."
   }
- ],
- "page": "subagents"
+ ]
 }

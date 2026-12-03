@@ -1,38 +1,22 @@
 {
  "clip": "LGP-rn-19-ReadablesCustomGraph",
+ "page": "readables-graph",
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so, the readables page, custom graph, LangGraph Python on React Native, and there's a problem."
+   "text": "Ok so this is the readables page, the custom graph option, LangGraph Python on React Native, and there's a problem with it."
   },
   {
-   "at": "ide",
-   "text": "This is my project, the agent code is from the page."
-  },
-  {
-   "at": "added",
-   "text": "This bit, building the graph around the chat node, isn't on the page, I added it."
-  },
-  {
-   "at": "demo",
-   "text": "Let's give it a go."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm asking who my colleagues are."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, let's see."
-  },
-  {
-   "at": "result",
-   "text": "It does list them, but only through a screen I wrote, the page's frontend is Next.js web code, not React Native."
+   "at": "evidence",
+   "text": "So, umm, the frontend code here is for a Next.js web app, not React Native."
   },
   {
    "at": "+",
-   "text": "So yeah, please have a look at this one."
+   "text": "There's no React Native version of that part anywhere on the page, so you can't build it as written."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, that needs looking at."
   }
- ],
- "page": "readables-graph"
+ ]
 }

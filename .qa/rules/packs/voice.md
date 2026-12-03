@@ -52,6 +52,7 @@ Finding clip shape, ~7-9 lines (level 1; level 2 in VOICE §5a):
 | `action` (`action#2` on React Native) | what I'm asking the agent |
 | `sent` or `waiting` | one short, natural reaction while it works ("hm, it's thinking", "taking a sec"). Never a stock narrator line such as "ok, it's going, let's watch the progress" (rule 2) |
 | `result` | what's wrong, as seen on screen, in general terms (rule 4) |
+| `covers` (shared clip only, AUTORECORDER §2a) | the other pages have the same problem and why ("and it's the same on surfaces, catalogs and the rest, they all build on this"). Before the recorder has the `covers` mark, this goes as a `result +` line |
 | `notepad` | recap (full clips only, rule 5) |
 | `+` | polite close, last line of the clip (rule 6) |
 
@@ -77,6 +78,9 @@ Finding clip shape, ~7-9 lines (level 1; level 2 in VOICE §5a):
 
 ## VOICE §5a. Short script (level 2: already reported)
 The clip is doc → IDE → demo and ends there: no evidence highlight, no Notepad. About 6-7 lines: `doc` (page + framework, rule 1, no evidence line), `ide` (+ `added` lines when the clip shows added code, rule 3), `versions` (optional, short), `demo`, `action` (`action#2` on React Native), `sent` or `waiting`, `result` (same problem as the report row, in one or two sentences), then `+` with the close (rule 6). No reasons or root-cause explaining: the team already reported it.
+
+## VOICE §5c. Doc-only and doc-terminal clips (AUTORECORDER §2b shapes A and B)
+About 4-6 lines: `doc` (page + framework, a problem on it), one `evidence` line per highlight saying what is missing or wrong there, then the reason the page can't work as written (`evidence +`). A `dead-link` line (shape A with `docLink`) says the link the page points to is dead. Shape B adds a `terminal` line on the error, in general terms. Level 1 continues with `notepad` (recap) and `+` (close); level 2 closes on the last line before. Never mention VS Code, "my project" or running the app.
 
 ## VOICE §5b. Worked example (Google ADK React, Components page)
 Problem: the section has agent code for other frameworks only, no Google ADK agent. The tester added the ADK agent (`ADDED:`). Demo: asked for a component, nothing renders, the reply is plain text. Full ❌ clip, one way to write it:

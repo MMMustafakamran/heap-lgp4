@@ -1126,9 +1126,7 @@
      "page says change the tone in your ui and send a message, next reply uses the new tone",
      "but theres no react native ui code on the page at all",
      "the code tab only has the web nextjs app, page.tsx with select elements and config-card.tsx",
-     "none of that runs in react native",
-     "had to write the config card myself with useagentcontext to publish tone expertise and length",
-     "agent side is the code tab agent_config_agent.py"
+     "none of that runs in react native, so a reader has to write the whole config ui themselves"
     ]
    }
   }

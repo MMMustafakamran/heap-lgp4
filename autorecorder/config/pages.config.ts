@@ -186,6 +186,7 @@ export const PAGES = definePages([
   },
   {
     id: 'readables-graph', name: "Readables (custom graph)", videoName: 'ReadablesCustomGraph',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-app-context', route: '?page=readables-graph',
     ideFile: 'MyCopilotApp/pages/readables-graph/src/YourComponent.tsx', startLine: 1, endLine: 23,
     extraTabs: [
@@ -195,6 +196,7 @@ export const PAGES = definePages([
   },
   {
     id: 'readables-prebuilt', name: "Readables (prebuilt agent)", videoName: 'ReadablesPrebuiltAgent',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-app-context', route: '?page=readables-prebuilt',
     ideFile: 'MyCopilotApp/pages/readables-prebuilt/src/YourComponent.tsx', startLine: 1, endLine: 23,
     extraTabs: [
@@ -204,6 +206,7 @@ export const PAGES = definePages([
   },
   {
     id: 'configurable', name: "Configurable", videoName: 'Configurable',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'configurable', route: '?page=configurable',
     ideFile: 'backend/configurable_main.py', startLine: 1, endLine: 17,
     extraTabs: [
@@ -222,6 +225,7 @@ export const PAGES = definePages([
   },
   {
     id: 'guardrails', name: "Guardrails & DLP", videoName: 'Guardrails',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'guardrails', route: '?page=guardrails',
     ideFile: 'backend/guardrails_agent.py', startLine: 1, endLine: 26,
     extraTabs: [
@@ -231,6 +235,7 @@ export const PAGES = definePages([
   },
   {
     id: 'subagents', name: "Sub-agents", videoName: 'Subagents',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'multi-agent/subagents', route: '?page=subagents',
     ideFile: 'backend/subagents.py', startLine: 1, endLine: 299,
     extraTabs: [
@@ -249,6 +254,7 @@ export const PAGES = definePages([
   },
   {
     id: 'agent-config', name: "Agent Config", videoName: 'AgentConfig',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-config', route: '?page=agent-config',
     ideFile: 'backend/agent_config_agent.py', startLine: 1, endLine: 55,
     extraTabs: [

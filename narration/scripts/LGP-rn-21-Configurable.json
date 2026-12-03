@@ -1,34 +1,22 @@
 {
  "clip": "LGP-rn-21-Configurable",
+ "page": "configurable",
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, configurable page, LangGraph Python on React Native, and I'm flagging an issue."
+   "text": "So this one's the configurable page, LangGraph Python on React Native, and I'm flagging an issue."
   },
   {
-   "at": "ide",
-   "text": "This is my app, with the Python from the page."
-  },
-  {
-   "at": "demo",
-   "text": "Let's see it run."
-  },
-  {
-   "at": "action#2",
-   "text": "Just asking for a short hello."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, waiting on the reply."
-  },
-  {
-   "at": "result",
-   "text": "So it replies, but the app side is all mine, the page doesn't give any frontend code for those preferences."
+   "at": "evidence",
+   "text": "The page says to publish these settings from your frontend, but umm, it never shows any frontend code for it."
   },
   {
    "at": "+",
-   "text": "That part's missing, so please take a look."
+   "text": "You only get the Python side, so a reader has to write the whole app part themselves."
+  },
+  {
+   "at": "+",
+   "text": "That part's missing, please take a look."
   }
- ],
- "page": "configurable"
+ ]
 }
