@@ -970,13 +970,23 @@ export class RecordingEngine {
       const wholeFile = lines.length > 12 && span >= 0.9 * lines.length;
       const plain = Boolean(tabs[idx].scrollOnly) || blocks.length > 0 || wholeFile;
 
+      // The installed-versions tab gets its own `versions` mark when the script voices it
+      // (owner, 2026-12-03: "these are the versions" as the file opens); otherwise no mark.
+      const versionsTab = basename(tabs[idx].filePath) === 'VERSIONS.md' && voiceHasLine('versions');
+      if (versionsTab) {
+        await voiceGate('versions');
+        mark('versions');
+      }
+
       // Scroll, then select the snippet by hand -- scoped to the active tab.
       await humanScrollCodeViewport(page, tabs[idx].startLine, idx);
       const dragMs = plain ? 0 : await this.dragSelectSnippet(page, idx, tabs[idx].startLine, tabs[idx].endLine);
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
       await pause(
-        tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
+        versionsTab
+          ? Math.max(1500, opts.dwellMs, voiceHoldMs('versions'))
+          : tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
       );
 
       for (const b of blocks) {

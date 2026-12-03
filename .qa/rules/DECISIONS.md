@@ -67,6 +67,7 @@ Append-only log of when the owner decided what. The rule files state current beh
 | 2026-11-25 | VOICE §4 | added / added#n "This part wasn't on the page…", one per added block 3 |
 | 2026-11-27 | AUTORECORDER §4 | Run end from the network core/run-watch.ts reads the run POST's stream (AG-UI RUN_FINISHED / RUN_ERROR, or the response ending) and logs run-started / run-finished / run-… |
 | 2026-12-02 | VOICE §4 | Finding clips get ~7-9 lines tied to on-screen moments (`action`, `sent`/`waiting`, `result` marks); the problem is said at `result`, never at `demo`; each script is written fresh, no fixed sentences. |
+| 2026-12-03 | VOICE §4, §5 rule 2 | No robotic narrator lines ("ok, it's going, let's watch the progress"): `sent`/`waiting` is one short natural reaction. New optional `versions` line, said as the IDE opens the versions file; the recorder marks `versions` only when the script voices it. |
 | 2026-11-28 | AUTORECORDER §1 | Terminal only when it shows the error. A failed take ends on a terminal only when a server this take touched printed an error during the take (or crashed): a compile erro… |
 
 ## Dropped from the rule text when the rules were split (V2)
