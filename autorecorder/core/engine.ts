@@ -885,9 +885,24 @@ export class RecordingEngine {
    * lists one. Found by walking up from each tab's folder to the repo root, so
    * frontend/, my-copilot-app/ and the RN root copy all resolve. Missing (local
    * runs before CI writes it) -> skipped with a log line.
+   *
+   * VERSIONS.md is always the LAST tab and scroll-only (2026-12-04): a page config that lists it
+   * as `ideFile` or among `extraTabs` (several quickstarts did) is reordered here, so the IDE
+   * opens on the page's own code -- the file the `ide` voice line ("this is my app, the doc's
+   * code copied in") describes -- never on the harness's version table.
    */
   private withVersionsTab(tabs: IdeTabConfig[]): IdeTabConfig[] {
-    if (tabs.some((t) => basename(t.filePath) === 'VERSIONS.md')) return tabs;
+    const isVersions = (t: IdeTabConfig) => basename(t.filePath.split('\\').join('/')) === 'VERSIONS.md';
+    const listed = tabs.filter(isVersions);
+    if (listed.length) {
+      const code = tabs.filter((t) => !isVersions(t));
+      // A page with no other file keeps its one tab (nothing else to open on).
+      if (!code.length) return tabs;
+      if (tabs.findIndex(isVersions) < code.length) {
+        console.log(`   📋 Moving ${listed[0].filePath} after the page's code tabs (never the opened tab).`);
+      }
+      return [...code, { ...listed[0], scrollOnly: true }];
+    }
     const seen = new Set<string>();
     for (const t of tabs) {
       let dir = dirname(t.filePath.split('\\').join('/'));
@@ -949,7 +964,18 @@ export class RecordingEngine {
     await ensureOverlays(page, 'vscode');
     await sleep(150);
 
+    const isVersionsTab = (t: IdeTabConfig) => basename(t.filePath.split('\\').join('/')) === 'VERSIONS.md';
     for (let idx = 0; idx < tabs.length; idx++) {
+      // The installed-versions tab gets its own `versions` mark when the script voices it
+      // (owner, 2026-12-03: "these are the versions" as the file opens); otherwise no mark.
+      const versionsTab = isVersionsTab(tabs[idx]) && voiceHasLine('versions');
+      if (idx > 0 && isVersionsTab(tabs[idx])) {
+        // Never switch to VERSIONS.md while the `ide` line ("this is my app, the doc's code
+        // copied in") is still being spoken: the page's code stays on screen until it ends
+        // (2026-12-04: tabs flashed by in ~2 s and VERSIONS.md sat under the whole line).
+        if (versionsTab) await voiceGate('versions');
+        else await sleep(voiceHoldMs('ide'));
+      }
       if (idx > 0) {
         console.log(`   🖱️ Switching tab to ${basename(tabs[idx].filePath)} in VS Code...`);
         const tabLocator = page.locator(`#ide-tab-${idx}`);
@@ -978,11 +1004,8 @@ export class RecordingEngine {
       const wholeFile = lines.length > 12 && span >= 0.9 * lines.length;
       const plain = Boolean(tabs[idx].scrollOnly) || blocks.length > 0 || wholeFile;
 
-      // The installed-versions tab gets its own `versions` mark when the script voices it
-      // (owner, 2026-12-03: "these are the versions" as the file opens); otherwise no mark.
-      const versionsTab = basename(tabs[idx].filePath) === 'VERSIONS.md' && voiceHasLine('versions');
       if (versionsTab) {
-        await voiceGate('versions');
+        await voiceGate('versions'); // no-op when already gated before the switch above
         mark('versions');
       }
 
@@ -1012,6 +1035,15 @@ export class RecordingEngine {
         mark('added', `${basename(tabs[idx].filePath)}: ${b.text.slice(0, 100)}`);
         await this.dragSelectSnippet(page, idx, b.from, b.to);
         await sleep(Math.max(Math.round(between(1800, 2400)), voiceHoldMs('added')));
+      }
+
+      // Several code tabs share what is left of the `ide` line, so the first one does not flash
+      // past while the line describes it. The last code tab before VERSIONS.md holds the rest
+      // (gated above); the last tab of all keeps the old timing (the next step's gate covers it).
+      const next = tabs[idx + 1];
+      if (next && !isVersionsTab(tabs[idx]) && !isVersionsTab(next)) {
+        const codeLeft = tabs.slice(idx + 1).filter((t) => !isVersionsTab(t)).length;
+        await sleep(Math.round(voiceHoldMs('ide') / (codeLeft + 1)));
       }
     }
 
