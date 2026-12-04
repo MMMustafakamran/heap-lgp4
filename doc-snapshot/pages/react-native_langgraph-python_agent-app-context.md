@@ -2,7 +2,7 @@
 
 > Share app specific context with your agent.
 
-Your agent can answer only about data it can see. The signed-in user and the rows on screen live in your React app. Register them with `useAgentContext`, and CopilotKit sends them to your LangGraph agent on every run.
+Your agent can answer only about data it can see. The signed-in user and the rows on screen live in your React app. Register them with `useAgentContext`, and CopilotKit sends them to your LangChain agent on every run.
 
 ## Implementation [#implementation]
 
@@ -208,7 +208,7 @@ Your agent can answer only about data it can see. The signed-in user and the row
     <TailoredContentOption
         id="prebuilt"
         title="Prebuilt agent"
-        description={`I'm using a prebuilt agent like "create_agent" by LangGraph`}
+        description={`I'm using a prebuilt agent like "create_agent" by LangChain`}
     >
         <Steps>
             <Step>
@@ -244,7 +244,7 @@ Your agent can answer only about data it can see. The signed-in user and the row
             </Step>
 
             <Step>
-                ### Consume the data in your LangGraph agent [#consume-the-data-in-your-langgraph-agent-1]
+                ### Consume the data in your LangChain agent [#consume-the-data-in-your-langchain-agent]
                 CopilotKit writes the context entries to `copilotkit.context` in your agent state. Add the CopilotKit middleware, and it adds these entries to the system message of the model.
 
                 <Tabs groupId="language_langgraph_agent" items={['Python', 'TypeScript']} default="Python" persist>

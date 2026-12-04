@@ -2,7 +2,7 @@
 
 > Screen agent input and output with LangChain middleware (PII redaction, prompt-injection blocking, and custom policy checks), ordered correctly alongside CopilotKitMiddleware.
 
-Anything a user types reaches your model, and anything the model produces reaches your user. In LangGraph, you screen both with middleware. `AgentMiddleware` has hooks around the agent, the model call, and each tool call. `CopilotKitMiddleware` is also a middleware, so your checks sit next to it in the same list.
+Anything a user types reaches your model, and anything the model produces reaches your user. In LangChain, you screen both with middleware. `AgentMiddleware` has hooks around the agent, the model call, and each tool call. `CopilotKitMiddleware` is also a middleware, so your checks sit next to it in the same list.
 
 ## Where the hooks sit [#where-the-hooks-sit]
 

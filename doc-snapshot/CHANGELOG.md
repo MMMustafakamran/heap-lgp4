@@ -37,4 +37,10 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-12-01 (generative-ui)
 
+## 2026-12-04 (agent-app-context, configurable, guardrails)
+
+- configurable: LOW prose (+1 / -1)
+- guardrails: LOW prose (+1 / -1)
+- agent-app-context: LOW prose (+3 / -3)
+
 - generative-ui: NEW new (+26 / -0)
