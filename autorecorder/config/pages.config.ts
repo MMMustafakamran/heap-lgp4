@@ -216,8 +216,9 @@ export const PAGES = definePages([
   },
   {
     // Subgraphs: no frontend code on the page ("subscribe to the agent state in your frontend:" ends there).
-    // Doc-only clip: the page read, nothing to drive on the device.
+    // The Code tab is web React (Next.js) only. docOnly: no route on the device.
     id: 'subgraphs', name: "Subgraphs", videoName: 'Subgraphs',
+    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only (owner 2026-12-04)
     docPath: 'subgraphs', route: '?page=subgraphs',
     docOnly: true,
     ideFile: 'MyCopilotApp/App.tsx', startLine: 1, endLine: 1,
